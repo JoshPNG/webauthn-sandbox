@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WebAuthn Sandbox (GitHub Pages)</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <h1>WebAuthn Sandbox</h1>
+      <p class="sub">
+        Hosted on GitHub Pages (HTTPS). Register creates a credential and saves the credential ID in localStorage.
+        Sign in requests an assertion. No server verification.
+      </p>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <label>
+          Display name
+          <input id="displayName" type="text" value="GitHub Pages User" />
+        </label>
+
+        <label>
+          Username
+          <input id="username" type="text" value="gh.user" />
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="btnRegister">Register</button>
+        <button id="btnLogin">Sign in</button>
+      </div>
+
+      <div class="row">
+        <button id="btnClear" class="secondary">Clear saved credential</button>
+        <span id="status" class="status">Idle</span>
+      </div>
+
+      <details class="details">
+        <summary>Advanced options</summary>
+        <div class="row">
+          <label class="checkbox">
+            <input id="chkResidentKey" type="checkbox" />
+            Request discoverable credential (resident key)
+          </label>
+
+          <label class="checkbox">
+            <input id="chkUserVerification" type="checkbox" checked />
+            Require user verification when available
+          </label>
+        </div>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Output</h2>
+      <pre id="output" class="output"></pre>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
